@@ -1,0 +1,25 @@
+name: Website Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Check Website Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Verify website files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All website files are present!"
+
+      - name: Deployment preparation complete
+        run: echo "Website is ready for deployment."
